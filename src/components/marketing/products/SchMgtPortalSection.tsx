@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { MotionDiv } from "@/components/marketing/MotionWrapper";
 import { ChevronDown, ShieldCheck, Zap, Database, Globe } from "lucide-react";
@@ -33,9 +34,9 @@ export function SchMgtPortalSection() {
   const [showSpecs, setShowSpecs] = useState(false);
 
   return (
-    <section id="solutions" className="py-24 bg-white overflow-hidden">
-      <div className="max-w-[1600px] mx-auto px-6 md:px-margin">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-stretch">
+    <section id="schmgtportal" className="py-24 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-margin">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 xl:gap-32 items-stretch">
           
           {/* Left Side: Large Mockup */}
           <MotionDiv
@@ -45,16 +46,24 @@ export function SchMgtPortalSection() {
             className="relative aspect-[4/3] lg:aspect-auto lg:h-full rounded-[3rem] overflow-hidden shadow-2xl border border-black/5"
           >
             <Image
-              src="/images/schmgtportal_mockup_v2.png"
+              src="/images/laptop_screen.webp"
               alt="SchMgtPortal Dashboard Mockup"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
-            {/* 60 Seconds Badge */}
-            <div className="absolute top-8 left-8 bg-secondary-container text-brand-blue px-6 py-3 rounded-2xl font-display font-black shadow-xl z-10 animate-pulse">
-              LIVE IN &lt; 60 SECONDS
-            </div>
+            {/* Get Started Button */}
+            <Link 
+              href="https://schmgtportal.com/register" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="absolute top-8 left-8 z-20 group/cta"
+            >
+              <button className="bg-secondary-container text-brand-blue px-8 py-4 rounded-2xl font-display font-black shadow-xl hover:scale-105 hover:bg-brand-blue hover:text-white transition-all duration-300 uppercase tracking-widest text-sm flex items-center gap-3">
+                Get Started
+                <Zap className="w-4 h-4 fill-current group-hover/cta:animate-pulse" />
+              </button>
+            </Link>
           </MotionDiv>
 
           {/* Right Side: Features & Content */}

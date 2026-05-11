@@ -1,7 +1,7 @@
 "use client";
 
 import { Lightbulb, Award, MapPin, Rocket } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
 const VALUES = [
   {
@@ -26,7 +26,7 @@ const VALUES = [
   }
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -36,7 +36,7 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 40, scale: 0.95 },
   visible: {
     opacity: 1,
@@ -80,7 +80,7 @@ export function CoreValues() {
                 <div className="absolute inset-0 rounded-xl bg-secondary-container/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Main Card Content - Defaults to White/Gray, transforms to Brand Blue on hover */}
-                <div className="relative bg-white rounded-xl p-6 flex flex-col items-center text-center space-y-4 transition-all duration-500 group-hover:bg-brand-blue shadow-sm group-hover:shadow-2xl group-hover:shadow-brand-blue/20">
+                <div className="relative bg-white rounded-xl p-4 md:p-6 flex flex-col items-center text-center space-y-3 md:space-y-4 transition-all duration-500 group-hover:bg-brand-blue shadow-sm group-hover:shadow-2xl group-hover:shadow-brand-blue/20">
                   
                   {/* Badge Icon - Transitions from Blue on Gray to Yellow on Blue */}
                   <div className="w-12 h-12 rounded-xl bg-[#F8F9FA] group-hover:bg-white/10 border border-brand-blue/5 group-hover:border-white/20 flex items-center justify-center relative transition-all duration-500">

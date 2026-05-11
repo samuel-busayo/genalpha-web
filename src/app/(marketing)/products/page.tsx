@@ -13,8 +13,58 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SchMgtPortal",
+        "operatingSystem": "Web-based",
+        "applicationCategory": "EducationalApplication",
+        "description": "A comprehensive school management portal for automated student records, result processing, and administrative governance.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "NGN",
+          "description": "Contact for institutional pricing"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "GenAlpha Hybrid CBT",
+        "operatingSystem": "Windows/Web",
+        "applicationCategory": "EducationalApplication",
+        "description": "Advanced Computer Based Testing software that works offline and syncs results to the cloud.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "NGN",
+          "description": "Contact for institutional pricing"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Attendance App",
+        "operatingSystem": "Android/iOS/Web",
+        "applicationCategory": "EducationalApplication",
+        "description": "Real-time attendance tracking with instant notification system for schools and parents.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "NGN",
+          "description": "Contact for institutional pricing"
+        }
+      }
+    ]
+  };
+
   return (
     <main className="bg-white overflow-x-hidden min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. Product Hero */}
       <ProductHero />
 

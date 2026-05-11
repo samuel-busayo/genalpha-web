@@ -17,7 +17,7 @@ const OFFERINGS = [
       { label: "Arduino & Hardware", desc: "Understanding the 'brains' behind electronics." },
       { label: "Practical STEM", desc: "Using Science and Engineering to solve real-world tasks." }
     ],
-    visual: "/images/01.png",
+    visual: "/images/01.webp",
     icon: Cpu
   },
   {
@@ -30,7 +30,7 @@ const OFFERINGS = [
       { label: "Digital Literacy", desc: "Mastering essential computer and internet safety skills." },
       { label: "Creative Tech", desc: "Using design and logic to build innovative digital assets." }
     ],
-    visual: "/images/ict-classroom.png",
+    visual: "/images/ict-classroom.webp",
     icon: Code
   },
   {
@@ -43,7 +43,7 @@ const OFFERINGS = [
       { label: "Hybrid CBT", desc: "Exam software that works perfectly without internet." },
       { label: "Smart Tracking", desc: "Tools for attendance, fees, and instant report sheet printing." }
     ],
-    visual: "/images/schmgt-mockup.png",
+    visual: "/images/schmgt-mockup.webp",
     icon: MonitorCheck
   }
 ];

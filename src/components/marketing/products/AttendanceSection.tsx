@@ -1,13 +1,42 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { MotionDiv } from "@/components/marketing/MotionWrapper";
-import { MousePointerClick, BarChart3, Clock } from "lucide-react";
+import { MousePointerClick, BarChart3, Clock, Download, X, Mail, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export function AttendanceSection() {
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [email, setEmail] = useState("");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      try {
+        const response = await fetch('/api/downloads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: "User", email, software: "GenAlpha CBT App" }),
+        });
+        
+        if (response.ok) {
+          setIsSubmitted(true);
+          setTimeout(() => {
+            setShowDropdown(false);
+            setIsSubmitted(false);
+            setEmail("");
+          }, 4000);
+        }
+      } catch (err) {
+        console.error("Download request failed:", err);
+      }
+    }
+  };
+
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section id="attendance" className="py-24 bg-white overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-6 md:px-margin">
         <div className="bg-brand-blue rounded-[3rem] p-12 md:p-20 overflow-hidden relative group">
           {/* Decorative background circle */}
@@ -15,33 +44,82 @@ export function AttendanceSection() {
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
             
-            {/* Visual: Mobile Mockup */}
+            {/* Visual: Desktop Mockup */}
             <MotionDiv
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="relative aspect-square md:aspect-video lg:aspect-square flex items-center justify-center"
+              className="relative aspect-video lg:aspect-auto lg:h-full flex items-center justify-center"
             >
-              <div className="relative w-64 md:w-80 h-full rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border-[8px] border-white/10">
+              <div className="relative w-full lg:h-full aspect-video lg:aspect-auto rounded-[2rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border-4 border-white/10">
                 <Image
-                  src="/images/attendance_app.png"
-                  alt="Attendance App Mockup on Smartphone"
+                  src="/images/attendance_pic.webp"
+                  alt="Attendance Management Desktop Application"
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 400px"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
-              {/* Floating element 1: Instant Tap */}
-              <motion.div 
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-20 -left-10 md:left-0 bg-white p-4 rounded-2xl shadow-2xl flex items-center gap-3"
-              >
-                <div className="p-2 rounded-xl bg-secondary-container text-brand-blue">
-                  <MousePointerClick className="w-5 h-5" />
-                </div>
-                <span className="font-display font-black text-brand-blue text-sm uppercase">Instant Tap</span>
-              </motion.div>
+              
+              {/* Floating Download Action Area */}
+              <div className="absolute top-10 -left-6 z-30 flex flex-col items-start gap-2">
+                <button 
+                  onClick={() => setShowDropdown(!showDropdown)}
+                  className="bg-white text-brand-blue p-4 rounded-2xl shadow-2xl flex items-center gap-3 group/btn border border-black/5 hover:scale-105 transition-all"
+                >
+                  <div className="p-2 rounded-xl bg-secondary-container text-brand-blue group-hover/btn:bg-brand-blue group-hover/btn:text-white transition-colors">
+                    {showDropdown ? <X className="w-5 h-5" /> : <Download className="w-5 h-5 group-hover/btn:animate-bounce" />}
+                  </div>
+                  <span className="font-display font-black text-brand-blue text-sm uppercase tracking-tight">
+                    {showDropdown ? "Close" : "Download App"}
+                  </span>
+                </button>
+
+                <AnimatePresence>
+                  {showDropdown && (
+                    <motion.div 
+                      initial={{ opacity: 0, x: -10, scale: 0.95 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      exit={{ opacity: 0, x: -10, scale: 0.95 }}
+                      className="w-72 bg-white rounded-2xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-black/5"
+                    >
+                      {!isSubmitted ? (
+                        <form onSubmit={handleSubmit} className="space-y-4">
+                          <div className="space-y-2">
+                            <h4 className="font-display font-black text-brand-blue text-xs uppercase">Get The Download Link</h4>
+                            <div className="relative">
+                              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-blue/30" />
+                              <input 
+                                type="email"
+                                required
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="enter email"
+                                className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-brand-blue/10 bg-brand-blue/5 text-sm outline-none focus:border-brand-blue transition-all font-medium"
+                              />
+                            </div>
+                          </div>
+                          <button 
+                            type="submit"
+                            className="w-full bg-brand-blue text-white py-2.5 rounded-lg font-display font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-brand-blue/90 transition-colors shadow-lg shadow-brand-blue/20"
+                          >
+                            Send Me The Link <ArrowRight className="w-3 h-3" />
+                          </button>
+                        </form>
+                      ) : (
+                        <motion.div 
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          className="text-center py-2 space-y-2"
+                        >
+                          <CheckCircle2 className="w-8 h-8 text-green-500 mx-auto" />
+                          <p className="text-xs font-bold text-brand-blue leading-tight">Link Sent! Check your inbox.</p>
+                        </motion.div>
+                      )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </MotionDiv>
 
             {/* Content Area */}
@@ -53,8 +131,8 @@ export function AttendanceSection() {
                 <h2 className="font-display text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
                   Smart Attendance Tracking.
                 </h2>
-                <p className="text-white/60 text-lg font-medium leading-relaxed max-w-xl">
-                  Move away from paper registers. Track student and teacher attendance with a simple tap on a smartphone or tablet.
+                <p className="text-white/60 text-lg font-medium leading-relaxed">
+                  Move away from paper registers. Track student and teacher attendance with a few clicks on your dedicated desktop application.
                 </p>
               </div>
 

@@ -36,10 +36,10 @@ export function MarketingFooter() {
               <div>
                 <h4 className="font-display text-base text-secondary-container mb-4 font-black uppercase tracking-wider">Solutions</h4>
                 <ul className="space-y-3">
-                  <li><Link href="/products" className="text-white/60 hover:text-secondary-container transition-colors text-sm">School Suite</Link></li>
-                  <li><Link href="/products" className="text-white/60 hover:text-secondary-container transition-colors text-sm">CBT Platform</Link></li>
-                  <li><Link href="/products" className="text-white/60 hover:text-secondary-container transition-colors text-sm">Learning Hub</Link></li>
-                  <li><Link href="/products" className="text-white/60 hover:text-secondary-container transition-colors text-sm">STEM Labs</Link></li>
+                  <li><Link href="/products#schmgtportal" className="text-white/60 hover:text-secondary-container transition-colors text-sm">School Suite</Link></li>
+                  <li><Link href="/products#assessment" className="text-white/60 hover:text-secondary-container transition-colors text-sm">CBT Platform</Link></li>
+                  <li><Link href="/products#attendance" className="text-white/60 hover:text-secondary-container transition-colors text-sm">Attendance App</Link></li>
+                  <li><Link href="/#stem-labs" className="text-white/60 hover:text-secondary-container transition-colors text-sm">STEM & Robotics</Link></li>
                 </ul>
               </div>
 
@@ -49,7 +49,6 @@ export function MarketingFooter() {
                 <ul className="space-y-3">
                   <li><Link href="/about" className="text-white/60 hover:text-secondary-container transition-colors text-sm">About Us</Link></li>
                   <li><Link href="/contact" className="text-white/60 hover:text-secondary-container transition-colors text-sm">Contact</Link></li>
-                  <li><Link href="/downloads" className="text-white/60 hover:text-secondary-container transition-colors text-sm">Downloads</Link></li>
                   <li><Link href="/contact" className="text-white/60 hover:text-secondary-container transition-colors text-sm">Support</Link></li>
                 </ul>
               </div>
@@ -61,6 +60,14 @@ export function MarketingFooter() {
                   <div className="flex items-center gap-4 group">
                     <span className="material-symbols-outlined text-secondary-container text-base group-hover:scale-110 transition-transform">mail</span>
                     <a href="mailto:genalphaedtechltd@gmail.com" className="text-white/60 hover:text-white transition-colors text-sm">genalphaedtechltd@gmail.com</a>
+                  </div>
+                  <div className="flex items-start gap-4 group">
+                    <span className="material-symbols-outlined text-secondary-container text-base group-hover:scale-110 transition-transform mt-0.5">call</span>
+                    <div className="flex flex-col gap-1">
+                      <a href="tel:08096048157" className="text-white/60 hover:text-white transition-colors text-sm">08096048157</a>
+                      <a href="tel:09164395209" className="text-white/60 hover:text-white transition-colors text-sm">09164395209</a>
+                      <a href="tel:07026650537" className="text-white/60 hover:text-white transition-colors text-sm">07026650537</a>
+                    </div>
                   </div>
                   <div className="flex items-center gap-4 group">
                     <span className="material-symbols-outlined text-secondary-container text-base group-hover:scale-110 transition-transform">location_on</span>
@@ -74,9 +81,14 @@ export function MarketingFooter() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-secondary-container/40 text-[10px] font-bold tracking-widest uppercase text-center md:text-left">
-            © {currentYear} GenAlpha EdTech Solution LTD. All rights reserved.
-          </p>
+          <div className="space-y-2 text-center md:text-left">
+            <p className="text-secondary-container/40 text-[10px] font-bold tracking-widest uppercase">
+              © {currentYear} GenAlpha EdTech Solution Ltd — RC 9535089
+            </p>
+            <p className="text-secondary-container/20 text-[9px] font-bold tracking-widest uppercase">
+              A Private Company Limited by Shares registered in Nigeria.
+            </p>
+          </div>
           <div className="flex gap-3">
             {/* Instagram */}
             <a href="https://instagram.com/genalphaedtech" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:bg-secondary-container hover:text-brand-blue hover:border-secondary-container transition-all group" title="Instagram">

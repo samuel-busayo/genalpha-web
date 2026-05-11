@@ -37,7 +37,7 @@ export default function HomePage() {
       <Hero />
 
       {/* Section A: STEM, Robotics & ICT Training */}
-      <section className="py-16 md:py-section-gap bg-[#F9FAFB] relative overflow-hidden">
+      <section id="stem-labs" className="py-16 md:py-section-gap bg-[#F9FAFB] relative overflow-hidden">
         <div className="max-w-[1600px] mx-auto px-6 md:px-margin">
           {/* 1. The Section Header */}
           <MotionDiv
@@ -100,7 +100,7 @@ export default function HomePage() {
                   </MotionDiv>
 
                   {/* Center: Track Node & Connector Spark */}
-                  <div className="relative flex flex-col items-center w-16 md:w-24 h-full">
+                  <div className="relative flex flex-col items-start md:items-center pl-[5%] md:pl-0 w-12 md:w-24 h-full">
                     <MotionDiv
                       initial={{ scale: 0 }}
                       whileInView={{ scale: 1 }}
@@ -339,6 +339,7 @@ export default function HomePage() {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  priority
                 />
               </div>
               <div className="p-8 flex flex-col items-center justify-center text-center space-y-6 flex-1">
@@ -507,7 +508,7 @@ export default function HomePage() {
                 className="space-y-xl order-2 lg:order-1"
               >
                 <div className="space-y-md text-left">
-                  <h3 className="font-display text-2xl md:text-4xl text-brand-blue font-black leading-tight">The CBT Powerhouse. <br className="hidden md:block" /> Standalone Speed. Portal Precision.</h3>
+                  <h3 className="font-display text-2xl md:text-4xl text-brand-blue font-black leading-tight">The CBT Powerhouse. <br className="hidden md:block" /> Standalone Speed. <br /> Portal Precision.</h3>
                   <p className="text-base md:text-lg text-on-surface-variant leading-relaxed font-medium">
                     Experience a revolutionary exam workflow. While you <span className="text-brand-blue font-bold">create and manage exams</span> within the SchMgtPortal, students use a dedicated, standalone <span className="text-brand-blue font-bold">CBT Exam App</span> for a distraction-free, high-performance testing environment.
                   </p>
@@ -578,7 +579,7 @@ export default function HomePage() {
       <section className="relative py-16 md:py-20 overflow-hidden bg-brand-blue text-white border-t border-white/5">
         <div className="absolute inset-0 opacity-25 pointer-events-none [mask-image:radial-gradient(circle_at_center,white,transparent_80%)]">
           <Image
-            src="/images/nigeria-map-bg.png"
+            src="/images/nigeria-map-bg.webp"
             alt="Nigeria Digital Map"
             fill
             sizes="100vw"

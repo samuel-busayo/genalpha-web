@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 const PHRASES = [
   "We build intelligent digital tools for smart schools.",
   "Powering the future of education through innovation.",
+  "GenAlpha is an officially registered company in Nigeria.",
   "Making school management effortless and digital.",
   "Redefining how schools operate, teach, and grow.",
   "Bridging the gap between pedagogy and technology."
@@ -28,7 +29,7 @@ export function AboutHero() {
       {/* Authentic Lagos EdTech Office Background with Deep Blue Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/about-lagos-office.png"
+          src="/images/about-lagos-office.webp"
           alt="GenAlpha EdTech Lagos Office - STEM, Robotics, and Software Teams"
           fill
           className="object-cover"

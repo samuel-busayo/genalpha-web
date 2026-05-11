@@ -1,216 +1,333 @@
 "use client";
 
 import { useState } from "react";
-import { leadSchema } from "@/schemas/lead.schema";
+import { motion, AnimatePresence } from "framer-motion";
+import { MotionDiv } from "@/components/marketing/MotionWrapper";
+import { 
+  Mail, 
+  Phone, 
+  Clock, 
+  CheckCircle2, 
+  ArrowRight, 
+  GraduationCap, 
+  Users, 
+  Handshake, 
+  MessageSquare,
+  Send
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const CONTACT_INFO = [
+const ROUTING_CARDS = [
   {
-    icon: "mail",
+    id: "school",
+    icon: GraduationCap,
+    title: "School Owners & Principals",
+    action: "Request a School Portal Demo",
+    context: "For SchMgtPortal, CBT, or starting STEM/Robotics and ICT Training for your Primary or Secondary students.",
+    color: "bg-brand-blue",
+    textColor: "text-white"
+  },
+  {
+    id: "partner",
+    icon: Handshake,
+    title: "Partnership & Careers",
+    action: "Collaborate with GenAlpha",
+    context: "For government agencies, NGOs, or tech professionals looking to join.",
+    color: "bg-[#F8F9FA]",
+    textColor: "text-brand-blue"
+  }
+];
+
+const CONTACT_DETAILS = [
+  {
+    icon: MessageSquare,
+    label: "Call / WhatsApp",
+    value: "08096048157, 09164395209, 07026650537",
+    subtext: "Fastest response via WhatsApp",
+    isWhatsApp: true
+  },
+  {
+    icon: Mail,
     label: "Email",
     value: "genalphaedtechltd@gmail.com",
-    href: "mailto:genalphaedtechltd@gmail.com",
+    subtext: "Direct department routing"
   },
   {
-    icon: "location_on",
-    label: "Location",
-    value: "Nigeria",
-    href: null,
-  },
+    icon: Clock,
+    label: "Support Hours",
+    value: "Mon – Fri, 8:00 AM – 5:00 PM",
+    subtext: "Excluding public holidays"
+  }
 ];
 
 export default function ContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [formType, setFormType] = useState("General Inquiry");
+  const [form, setForm] = useState({ name: "", schoolName: "", message: "", email: "" });
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-    setErrors((prev) => ({ ...prev, [e.target.name]: "" }));
-  };
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = leadSchema.safeParse({ ...form, source: "contact_form" });
-
-    if (!parsed.success) {
-      const flattened = parsed.error.flatten();
-      const fieldErrors: Record<string, string> = {};
-      for (const [key, value] of Object.entries(flattened.fieldErrors)) {
-        if (value && value.length > 0) {
-          fieldErrors[key] = value[0];
-        }
-      }
-      setErrors(fieldErrors);
-      return;
-    }
-
     setLoading(true);
+    setError(null);
+    
     try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, formType }),
       });
-      if (res.ok) {
-        setSuccess(true);
-        setForm({ name: "", email: "", phone: "", message: "" });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setIsSubmitted(true);
+        setForm({ name: "", schoolName: "", message: "", email: "" });
+      } else {
+        setError(result.error || "Failed to send message. Please try again.");
       }
-    } catch {
-      setErrors({ email: "Something went wrong. Please try again." });
+    } catch (err) {
+      setError("An unexpected error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
+  const handleRoutingClick = (id: string) => {
+    const types: Record<string, string> = {
+      school: "Portal Setup",
+      partner: "Partnership & Careers"
+    };
+    setFormType(types[id]);
+    document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div className="bg-background text-on-background font-body-md overflow-x-hidden min-h-screen">
-      {/* Header */}
-      <section className="relative py-xl bg-surface-container border-b border-outline-variant overflow-hidden">
-        <div className="max-w-4xl mx-auto px-margin text-center py-12">
-          <p className="text-secondary-container font-label-caps mb-base tracking-[0.2em]">GET IN TOUCH</p>
-          <h1 className="text-display font-display text-brand-blue mb-md">Connect With Us</h1>
-          <p className="text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-            Have a question about our products? Want to partner with us? We&apos;d
-            love to hear from you.
-          </p>
+    <div className="bg-white min-h-screen">
+      
+      {/* Section 1: The Contact Hero */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-margin text-center">
+          <MotionDiv
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-6 max-w-4xl mx-auto"
+          >
+            <h1 className="font-display text-[2.5rem] md:text-[5rem] font-black text-brand-blue leading-tight tracking-tight">
+              Let’s Start a Conversation.
+            </h1>
+            <p className="text-on-background/60 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
+              Whether you’re ready to digitize your school, book a STEM training, 
+              or just have a question, our team is here to help you.
+            </p>
+          </MotionDiv>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-section-gap max-w-7xl mx-auto px-margin">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-xl">
-          {/* Info Side */}
-          <div className="lg:col-span-2 space-y-xl">
-            <h2 className="font-display text-h1 text-brand-blue">Contact Details</h2>
-            <div className="space-y-lg">
-              {CONTACT_INFO.map((item, i) => (
-                <div key={i} className="flex items-start gap-lg glass-card p-xl rounded-3xl border border-outline-variant shadow-sm hover:shadow-md transition-all group">
-                  <div className="w-16 h-16 bg-surface-container-low rounded-2xl flex items-center justify-center border border-outline-variant shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined text-secondary-container text-4xl font-black">{item.icon}</span>
+      {/* Section 2: Choose Your Path */}
+      <section className="pb-16">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-margin">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            {ROUTING_CARDS.map((card, i) => (
+              <MotionDiv
+                key={card.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                onClick={() => handleRoutingClick(card.id)}
+                className={cn(
+                  "p-8 rounded-[2rem] flex flex-col justify-between cursor-pointer border border-black/5 hover:scale-[1.02] transition-all group shadow-lg hover:shadow-xl min-h-[210px]",
+                  card.color,
+                  card.textColor
+                )}
+              >
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <h3 className="font-display text-2xl font-black">{card.title}</h3>
+                    <p className={cn(
+                      "text-sm font-medium leading-relaxed",
+                      card.id === 'school' ? "text-white/60" : "text-brand-blue/80"
+                    )}>
+                      {card.context}
+                    </p>
                   </div>
-                  <div>
-                    <p className="text-secondary-container font-label-caps text-xs tracking-[0.2em] mb-1">{item.label}</p>
-                    {item.href ? (
-                      <a href={item.href} className="text-brand-blue text-h3 font-black hover:text-secondary-container transition-colors">
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-brand-blue text-h3 font-black">{item.value}</p>
+                </div>
+                
+                <div className="flex items-center gap-3 font-display font-black text-xs uppercase tracking-widest pt-2 border-t border-current/10">
+                  {card.action}
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-2 transition-transform" />
+                </div>
+              </MotionDiv>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Interactive Contact Zone */}
+      <section id="contact-form" className="py-16 bg-[#F8F9FA]">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-margin">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-stretch">
+            
+            {/* Left Side: Direct Reach */}
+            <div className="space-y-12">
+              <div className="space-y-4">
+                <span className="font-display text-xs font-black text-brand-blue/40 uppercase tracking-[0.4em]">
+                  Direct Reach
+                </span>
+                <h2 className="font-display text-3xl md:text-4xl font-black text-brand-blue tracking-tight">
+                  Always Within Reach.
+                </h2>
+                <p className="text-on-background/60 text-lg font-medium">
+                  We don't hide behind automated bots. Reach a real person who understands your mission.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {CONTACT_DETAILS.map((detail, i) => (
+                  <div key={i} className="space-y-3 p-8 bg-white rounded-3xl border border-black/5 hover:border-brand-blue/20 transition-all shadow-sm">
+                    <div className="w-12 h-12 rounded-xl bg-brand-blue/5 flex items-center justify-center text-brand-blue">
+                      <detail.icon className="w-6 h-6" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-black text-brand-blue/30 uppercase tracking-widest">{detail.label}</p>
+                      {detail.label === "Call / WhatsApp" ? (
+                        <div className="flex flex-col gap-1.5">
+                          {detail.value.split(', ').map((num, idx) => (
+                            <a key={idx} href={`tel:${num}`} className="font-display font-black text-brand-blue text-sm hover:underline hover:text-brand-blue/80 transition-colors">{num}</a>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="font-display font-black text-brand-blue text-sm">{detail.value}</p>
+                      )}
+                      <p className="text-xs text-on-background/40 font-medium">{detail.subtext}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+
+            {/* Right Side: Smart Form */}
+            <div className="relative">
+              <MotionDiv
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="bg-white p-10 md:p-16 rounded-[3rem] shadow-2xl border border-black/5"
+              >
+                {isSubmitted ? (
+                  <div className="text-center py-20 space-y-6">
+                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto text-white">
+                      <CheckCircle2 className="w-10 h-10" />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="font-display text-3xl font-black text-brand-blue">Message Sent!</h3>
+                      <p className="text-on-background/60 font-medium">We'll get back to you within 24 hours.</p>
+                    </div>
+                    <button 
+                      onClick={() => setIsSubmitted(false)}
+                      className="text-brand-blue font-display font-black text-xs uppercase tracking-widest hover:underline"
+                    >
+                      Send another message
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-8">
+                    <div className="space-y-2">
+                      <h3 className="font-display text-2xl font-black text-brand-blue">The "GenAlpha" Smart Form</h3>
+                      <p className="text-sm text-on-background/40 font-medium">Briefly tell us what you need and we'll route you instantly.</p>
+                    </div>
+
+                    <div className="space-y-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-2">
+                          <label className="text-[10px] font-black text-brand-blue/40 uppercase tracking-[0.2em] ml-1">Name</label>
+                          <input 
+                            required
+                            type="text" 
+                            value={form.name}
+                            onChange={(e) => setForm({ ...form, name: e.target.value })}
+                            placeholder="Your name"
+                            className="w-full px-6 py-4 rounded-xl border border-black/5 bg-black/5 focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all font-medium"
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-[10px] font-black text-brand-blue/40 uppercase tracking-[0.2em] ml-1">Email</label>
+                          <input 
+                            required
+                            type="email" 
+                            value={form.email}
+                            onChange={(e) => setForm({ ...form, email: e.target.value })}
+                            placeholder="email@example.com"
+                            className="w-full px-6 py-4 rounded-xl border border-black/5 bg-black/5 focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all font-medium"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-black text-brand-blue/40 uppercase tracking-[0.2em] ml-1">School Name (if applicable)</label>
+                        <input 
+                          type="text" 
+                          value={form.schoolName}
+                          onChange={(e) => setForm({ ...form, schoolName: e.target.value })}
+                          placeholder="Your institution name"
+                          className="w-full px-6 py-4 rounded-xl border border-black/5 bg-black/5 focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all font-medium"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-black text-brand-blue/40 uppercase tracking-[0.2em] ml-1">What can we help you with?</label>
+                        <select 
+                          value={formType}
+                          onChange={(e) => setFormType(e.target.value)}
+                          className="w-full px-6 py-4 rounded-xl border border-black/5 bg-black/5 focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all font-medium appearance-none cursor-pointer"
+                        >
+                          <option>General Inquiry</option>
+                          <option>Portal Setup</option>
+                          <option>CBT App</option>
+                          <option>STEM & Robotics (Primary/Secondary)</option>
+                          <option>ICT Training Setup</option>
+                          <option>Partnership & Careers</option>
+                        </select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-black text-brand-blue/40 uppercase tracking-[0.2em] ml-1">Message</label>
+                        <textarea 
+                          required
+                          rows={4}
+                          value={form.message}
+                          onChange={(e) => setForm({ ...form, message: e.target.value })}
+                          placeholder="Tell us more about your needs..."
+                          className="w-full px-6 py-4 rounded-xl border border-black/5 bg-black/5 focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all font-medium resize-none"
+                        />
+                      </div>
+                    </div>
+
+                    {error && (
+                      <p className="text-red-500 text-xs font-medium bg-red-50 p-4 rounded-xl border border-red-100 italic">
+                        {error}
+                      </p>
                     )}
-                  </div>
-                </div>
-              ))}
-            </div>
 
-            {/* Extra info */}
-            <div className="p-xl bg-secondary-container/5 border border-secondary-container/10 rounded-[2.5rem]">
-              <h4 className="font-display text-h3 text-brand-blue mb-md leading-tight">Why Contact Us?</h4>
-              <ul className="space-y-md text-on-surface-variant text-body-lg leading-relaxed">
-                <li className="flex items-center gap-md">
-                  <span className="material-symbols-outlined text-secondary-container font-black">check_circle</span>
-                  Schedule a personalized school demo
-                </li>
-                <li className="flex items-center gap-md">
-                  <span className="material-symbols-outlined text-secondary-container font-black">check_circle</span>
-                  Inquire about bulk licensing
-                </li>
-                <li className="flex items-center gap-md">
-                  <span className="material-symbols-outlined text-secondary-container font-black">check_circle</span>
-                  Partner with us for state deployments
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Form Side */}
-          <div className="lg:col-span-3">
-            <div className="glass-card p-xl md:p-16 rounded-[3rem] border border-outline-variant shadow-2xl">
-              {success ? (
-                <div className="text-center py-xl space-y-xl animate-fade-in">
-                  <span className="material-symbols-outlined text-secondary-container text-7xl font-black">check_circle</span>
-                  <h3 className="font-display text-h1 text-brand-blue">Message Received!</h3>
-                  <p className="text-on-surface-variant text-body-lg">
-                    Thank you for reaching out. Our team will get back to you within 24 hours.
-                  </p>
-                  <button 
-                    onClick={() => setSuccess(false)}
-                    className="px-xl py-lg bg-primary-container text-white font-display font-black text-h3 rounded-xl hover:scale-105 transition-all shadow-xl"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-xl">
-                  <h3 className="font-display text-h1 text-brand-blue leading-tight">Send a Message</h3>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
-                    <div className="space-y-base">
-                      <label className="text-brand-blue font-black uppercase tracking-widest text-xs ml-2">Full Name</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={form.name}
-                        onChange={handleChange}
-                        placeholder="John Doe"
-                        className="w-full bg-surface-container-low border border-outline-variant rounded-2xl px-xl py-lg text-brand-blue placeholder:text-slate-300 focus:outline-none focus:border-secondary-container focus:ring-4 focus:ring-secondary-container/10 transition-all"
-                        required
-                      />
-                      {errors.name && <p className="text-red-500 text-xs ml-2">{errors.name}</p>}
-                    </div>
-                    <div className="space-y-base">
-                      <label className="text-brand-blue font-black uppercase tracking-widest text-xs ml-2">Email Address</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={form.email}
-                        onChange={handleChange}
-                        placeholder="john@school.edu.ng"
-                        className="w-full bg-surface-container-low border border-outline-variant rounded-2xl px-xl py-lg text-brand-blue placeholder:text-slate-300 focus:outline-none focus:border-secondary-container focus:ring-4 focus:ring-secondary-container/10 transition-all"
-                        required
-                      />
-                      {errors.email && <p className="text-red-500 text-xs ml-2">{errors.email}</p>}
-                    </div>
-                  </div>
-
-                  <div className="space-y-base">
-                    <label className="text-brand-blue font-black uppercase tracking-widest text-xs ml-2">Phone Number</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={form.phone}
-                      onChange={handleChange}
-                      placeholder="+234 800 000 0000"
-                      className="w-full bg-surface-container-low border border-outline-variant rounded-2xl px-xl py-lg text-brand-blue placeholder:text-slate-300 focus:outline-none focus:border-secondary-container focus:ring-4 focus:ring-secondary-container/10 transition-all"
-                    />
-                  </div>
-
-                  <div className="space-y-base">
-                    <label className="text-brand-blue font-black uppercase tracking-widest text-xs ml-2">Message</label>
-                    <textarea
-                      name="message"
-                      value={form.message}
-                      onChange={handleChange}
-                      rows={5}
-                      placeholder="Tell us how we can help your school..."
-                      className="w-full bg-surface-container-low border border-outline-variant rounded-2xl px-xl py-lg text-brand-blue placeholder:text-slate-300 focus:outline-none focus:border-secondary-container focus:ring-4 focus:ring-secondary-container/10 transition-all resize-none"
-                      required
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full py-lg bg-primary-container text-white font-display font-black text-h3 rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shadow-2xl"
-                  >
-                    {loading ? 'Sending Request...' : 'Send Message Now'}
-                  </button>
-                </form>
-              )}
+                    <button 
+                      type="submit"
+                      disabled={loading}
+                      className="w-full bg-secondary-container text-brand-blue py-5 rounded-2xl font-display font-black text-sm uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl disabled:opacity-50"
+                    >
+                      {loading ? "Processing..." : "Send Message"}
+                      <Send className="w-4 h-4" />
+                    </button>
+                  </form>
+                )}
+              </MotionDiv>
             </div>
           </div>
         </div>
       </section>
+
     </div>
   );
 }

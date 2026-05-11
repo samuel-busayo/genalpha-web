@@ -29,7 +29,7 @@ export function ProductHero() {
       {/* Infrastructure Background with Deep Blue Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/product_hero_bg.png"
+          src="/images/product_hero_bg.webp"
           alt="Digital Infrastructure and Software Ecosystem"
           fill
           className="object-cover"

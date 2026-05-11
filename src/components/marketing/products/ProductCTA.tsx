@@ -15,7 +15,7 @@ export function ProductCTA() {
         >
           <div className="space-y-4">
             <h2 className="font-display text-3xl md:text-4xl font-black text-brand-blue tracking-tight leading-tight">
-              Want to see these tools <span className="text-brand-blue/20">in action?</span>
+              Want to see these tools in action?
             </h2>
             <p className="text-on-background/60 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
               We would love to show you how SchMgtPortal and our apps can transform your school. 
