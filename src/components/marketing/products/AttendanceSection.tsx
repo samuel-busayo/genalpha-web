@@ -62,7 +62,7 @@ export function AttendanceSection() {
               </div>
               
               {/* Floating Download Action Area */}
-              <div className="absolute top-10 -left-6 z-30 flex flex-col items-start gap-2">
+              <div className="absolute top-4 left-2 md:top-10 md:-left-6 z-30 flex flex-col items-start gap-2">
                 <button 
                   onClick={() => setShowDropdown(!showDropdown)}
                   className="bg-white text-brand-blue p-4 rounded-2xl shadow-2xl flex items-center gap-3 group/btn border border-black/5 hover:scale-105 transition-all"
@@ -81,7 +81,7 @@ export function AttendanceSection() {
                       initial={{ opacity: 0, x: -10, scale: 0.95 }}
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={{ opacity: 0, x: -10, scale: 0.95 }}
-                      className="w-72 bg-white rounded-2xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-black/5"
+                      className="w-[260px] xs:w-72 bg-white rounded-2xl p-4 xs:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-black/5"
                     >
                       {!isSubmitted ? (
                         <form onSubmit={handleSubmit} className="space-y-4">

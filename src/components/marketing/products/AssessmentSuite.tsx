@@ -137,18 +137,20 @@ export function AssessmentSuite() {
               </ul>
             </div>
 
-            <div className="mt-12 relative h-64 rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-              <Image 
-                src="/images/quiz_app.webp" 
-                alt="GenAlpha Quiz App on Smartphone" 
-                fill 
-                className="object-cover group-hover:scale-105 transition-transform duration-700" 
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
-              <div className="absolute inset-0 bg-brand-blue/20 mix-blend-multiply" />
+            <div className="mt-12 relative h-64 rounded-2xl shadow-2xl border border-white/10">
+              <div className="absolute inset-0 rounded-2xl overflow-hidden">
+                <Image 
+                  src="/images/quiz_app.webp" 
+                  alt="GenAlpha Quiz App on Smartphone" 
+                  fill 
+                  className="object-cover group-hover:scale-105 transition-transform duration-700" 
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
+                <div className="absolute inset-0 bg-brand-blue/20 mix-blend-multiply" />
+              </div>
               
               {/* Floating Download Action Area */}
-              <div className="absolute top-4 right-4 z-30 flex flex-col items-end gap-2">
+              <div className="absolute top-2 right-2 md:top-4 md:right-4 z-30 flex flex-col items-end gap-2">
                 <button 
                   onClick={() => setShowDropdown(!showDropdown)}
                   className="bg-white text-brand-blue px-4 py-2.5 rounded-xl font-display font-black text-xs uppercase tracking-widest flex items-center gap-2 shadow-2xl hover:scale-105 hover:bg-secondary-container transition-all group/btn"
@@ -163,7 +165,7 @@ export function AssessmentSuite() {
                       initial={{ opacity: 0, y: -10, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                      className="w-72 bg-white rounded-2xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-black/5"
+                      className="w-[260px] xs:w-72 bg-white rounded-2xl p-4 xs:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-black/5"
                     >
                       {!isSubmitted ? (
                         <form onSubmit={handleSubmit} className="space-y-4">
