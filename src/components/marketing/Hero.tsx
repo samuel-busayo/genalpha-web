@@ -52,7 +52,7 @@ export function Hero() {
           {/* Dynamic Creative Headline */}
           <div className="space-y-6">
             <h1 
-              className="font-display text-4xl md:text-[3.2rem] text-white leading-[1.1] tracking-tight font-black"
+              className="font-display text-2xl sm:text-4xl md:text-[3.2rem] text-white leading-[1.1] tracking-tight font-black"
               style={{ textShadow: '0 4px 20px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 33, 71, 0.4)' }}
             >
               <span className="block mb-1">Where Nigerian Students Learn</span>
@@ -64,7 +64,7 @@ export function Hero() {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -20, opacity: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="absolute text-secondary-container px-4 md:px-0 text-3xl md:text-[3.2rem] leading-tight font-black"
+                    className="absolute text-secondary-container px-4 md:px-0 text-lg sm:text-3xl md:text-[3.2rem] leading-tight font-black"
                     style={{ 
                       textShadow: '0 4px 20px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3)',
                     }}

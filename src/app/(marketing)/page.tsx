@@ -63,7 +63,7 @@ export default function HomePage() {
               whileInView={{ height: "100%" }}
               viewport={{ once: false, amount: 0.1 }}
               transition={{ duration: 1.2, ease: "easeInOut" }}
-              className="absolute left-[8%] md:left-[35%] top-0 w-1 bg-gradient-to-b from-secondary-container via-secondary-container/50 to-outline-variant"
+              className="absolute left-6 md:left-[35%] top-0 w-1 bg-gradient-to-b from-secondary-container via-secondary-container/50 to-outline-variant"
             />
 
             <div className="space-y-20 md:space-y-32 relative z-10">
@@ -91,7 +91,7 @@ export default function HomePage() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: false, amount: 0.8 }}
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full pr-6 md:pr-12 flex md:justify-end items-start"
+                    className="w-full pl-12 pr-6 md:pl-0 md:pr-12 flex md:justify-end items-start"
                   >
                     <div className="md:text-right pt-2">
                       <h3 className="font-display font-black text-h3 text-brand-blue leading-tight mb-2">{item.title}</h3>
@@ -100,12 +100,12 @@ export default function HomePage() {
                   </MotionDiv>
 
                   {/* Center: Track Node & Connector Spark */}
-                  <div className="relative flex flex-col items-start md:items-center pl-[5%] md:pl-0 w-12 md:w-24 h-full">
+                  <div className="relative flex flex-col items-start md:items-center pl-12 md:pl-0 w-12 md:w-24 h-full">
                     <MotionDiv
                       initial={{ scale: 0 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: false }}
-                      className="relative z-30 w-5 h-5 bg-secondary-container rounded-full ring-[10px] ring-secondary-container/10 shadow-[0_0_25px_rgba(255,215,0,0.5)] mt-6"
+                      className="relative z-30 w-5 h-5 bg-secondary-container rounded-full ring-[10px] ring-secondary-container/10 shadow-[0_0_25px_rgba(255,215,0,0.5)] mt-6 -ml-11 md:ml-0"
                     />
                     {/* Horizontal Connector Line (Animated) */}
                     <MotionDiv
@@ -123,7 +123,7 @@ export default function HomePage() {
                     whileInView={{ opacity: 1, x: 0, scale: 1 }}
                     viewport={{ once: false, amount: 0.4 }}
                     transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full pl-6 md:pl-12"
+                    className="w-full pl-12 pr-6 md:pr-0 md:pl-12"
                   >
                     <div className="bg-white p-6 md:p-8 rounded-[2rem] border border-outline-variant shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 group relative overflow-hidden">
                       <p className="text-on-surface-variant text-sm leading-relaxed font-medium relative z-10">
@@ -593,7 +593,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="font-display text-2xl md:text-5xl text-white leading-tight font-black"
+              className="font-display text-2xl md:text-5xl text-white leading-tight font-black px-4 md:px-0"
             >
               Driving Technological Excellence, <br className="hidden md:block" /> One School at a Time.
             </MotionH2>

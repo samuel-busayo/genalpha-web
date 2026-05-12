@@ -19,7 +19,7 @@ export function MarketingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 w-[92%] md:w-[85%] lg:w-[75%] max-w-[1440px] z-50 flex justify-between items-center px-8 py-3 mx-auto bg-surface/80 backdrop-blur-[20px] border border-outline-variant shadow-lg rounded-full transition-all duration-300 mt-4">
+    <nav className="sticky top-0 w-[95%] md:w-[85%] lg:w-[75%] max-w-[1440px] z-50 flex justify-between items-center px-4 sm:px-8 py-3 mx-auto bg-surface/80 backdrop-blur-[20px] border border-outline-variant shadow-lg rounded-full transition-all duration-300 mt-4">
       {/* Logo */}
       <Link href="/" className="flex items-center shrink-0">
         <Image 
