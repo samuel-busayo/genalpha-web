@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Software Products | Engineering Excellence | GenAlpha EdTech",
   description:
     "Explore our unified school management software ecosystem. SchMgtPortal, Hybrid CBT, Attendance Tracking, and interactive learning tools built for modern schools.",
+  alternates: {
+    canonical: "/products",
+  },
 };
 
 export default function ProductsPage() {

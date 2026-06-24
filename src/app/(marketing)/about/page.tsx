@@ -7,6 +7,9 @@ import { FinalCTA } from "@/components/marketing/about/FinalCTA";
 export const metadata: Metadata = {
   title: "About Us | GenAlpha EdTech",
   description: "GenAlpha EdTech Solution Ltd is an innovative educational technology company focused on redefining how schools operate, deliver instruction, and manage academic systems.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {

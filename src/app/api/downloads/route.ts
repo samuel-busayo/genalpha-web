@@ -69,6 +69,22 @@ export async function POST(request: Request) {
       `,
     });
 
+    // Send notification to the admin
+    await resend.emails.send({
+      from: 'GenAlpha System <downloads@genalphaedtech.com>',
+      to: ['genalphaedtechltd@gmail.com'],
+      subject: `New Software Download: ${software}`,
+      html: `
+        <h3>New Download Alert</h3>
+        <p>Someone just requested a download link for <strong>${software}</strong>.</p>
+        <ul>
+          <li><strong>Name:</strong> ${name}</li>
+          <li><strong>Email:</strong> ${email}</li>
+        </ul>
+        <p>You can use this email to send them future updates or follow-ups.</p>
+      `
+    });
+
     return NextResponse.json({ success: true, data });
   } catch (error) {
     return NextResponse.json({ success: false, error: (error as Error).message }, { status: 500 });

@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "GenAlpha EdTech | Powering Smart Schools in Nigeria",
   description:
     "We design and deploy intelligent digital ecosystems that transform traditional institutions into high-performance learning hubs. From automated management to AI-driven assessments.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 // Animation Variants

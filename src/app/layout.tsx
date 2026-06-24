@@ -40,9 +40,6 @@ export const metadata: Metadata = {
   authors: [{ name: "GenAlpha EdTech Solution Ltd" }],
   creator: "GenAlpha EdTech Solution Ltd",
   metadataBase: new URL("https://genalphaedtech.com"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_NG",
