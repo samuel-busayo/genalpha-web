@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const downloadUrl = SOFTWARE_LINKS[software] || SOFTWARE_LINKS["GenAlpha Quiz Master"];
 
     const data = await resend.emails.send({
-      from: 'GenAlpha Software <onboarding@resend.dev>',
+      from: 'GenAlpha Software <downloads@genalphaedtech.com>',
       to: [email],
       subject: `Download Link: ${software}`,
       replyTo: 'genalphaedtechltd@gmail.com',

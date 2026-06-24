@@ -8,7 +8,7 @@ export async function POST(request: Request) {
     const { name, email, schoolName, formType, message } = await request.json();
 
     const data = await resend.emails.send({
-      from: 'GenAlpha Contact <onboarding@resend.dev>', // Update this after domain verification
+      from: 'GenAlpha Contact <contact@genalphaedtech.com>',
       to: ['genalphaedtechltd@gmail.com'],
       subject: `New Contact Inquiry: ${formType} from ${name}`,
       replyTo: email,
