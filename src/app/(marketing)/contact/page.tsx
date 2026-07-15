@@ -42,7 +42,7 @@ const CONTACT_DETAILS = [
   {
     icon: MessageSquare,
     label: "Call / WhatsApp",
-    value: "08096048157, 09164395209, 07026650537",
+    value: "08096048157, 09164395209, 07026650537, +1 (825) 883 0928",
     subtext: "Fastest response via WhatsApp",
     isWhatsApp: true
   },

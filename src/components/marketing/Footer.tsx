@@ -67,11 +67,15 @@ export function MarketingFooter() {
                       <a href="tel:08096048157" className="text-white/60 hover:text-white transition-colors text-sm">08096048157</a>
                       <a href="tel:09164395209" className="text-white/60 hover:text-white transition-colors text-sm">09164395209</a>
                       <a href="tel:07026650537" className="text-white/60 hover:text-white transition-colors text-sm">07026650537</a>
+                      <a href="tel:18258830928" className="text-white/60 hover:text-white transition-colors text-sm">+1 (825) 883 0928</a>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 group">
-                    <span className="material-symbols-outlined text-secondary-container text-base group-hover:scale-110 transition-transform">location_on</span>
-                    <span className="text-white/60 text-sm">Nigeria</span>
+                  <div className="flex items-start gap-4 group">
+                    <span className="material-symbols-outlined text-secondary-container text-base group-hover:scale-110 transition-transform mt-0.5">location_on</span>
+                    <div className="flex flex-col gap-1">
+                      <span className="text-white/60 text-sm">Nigeria (HQ)</span>
+                      <span className="text-white/60 text-sm">Calgary, Alberta, CA</span>
+                    </div>
                   </div>
                 </div>
               </div>

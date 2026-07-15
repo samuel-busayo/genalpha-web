@@ -106,6 +106,13 @@ export default function RootLayout({
         "contactType": "sales",
         "areaServed": "NG",
         "availableLanguage": "English"
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+18258830928",
+        "contactType": "Calgary branch office",
+        "areaServed": "CA",
+        "availableLanguage": "English"
       }
     ],
     "sameAs": [
