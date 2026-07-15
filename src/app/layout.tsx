@@ -118,7 +118,7 @@ export default function RootLayout({
     "sameAs": [
       "https://instagram.com/genalphaedtech",
       "https://x.com/genalphaedtech",
-      "https://facebook.com/genalphaedtech",
+      "https://web.facebook.com/profile.php?id=61589435770339",
       "https://tiktok.com/@genalphaedtech"
     ],
     "description": "GenAlpha EdTech Solution Ltd provides intelligent digital ecosystems, school management portals, and STEM/Robotics training for modern institutions in Nigeria.",
