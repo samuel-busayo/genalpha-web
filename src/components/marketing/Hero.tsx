@@ -26,19 +26,20 @@ export function Hero() {
   return (
     <section className="relative w-full h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
       {/* Background Image Layer */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 bg-brand-blue">
         <Image
           src="/images/genalpha_herosection.webp"
           alt="Futuristic African classroom with digital interfaces"
           fill
           sizes="100vw"
-          className="object-cover object-top opacity-90"
+          className="object-cover object-top opacity-95 brightness-[0.88] contrast-[1.05]"
           priority
           quality={100}
         />
-        {/* Gradient Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-blue/95 via-brand-blue/60 to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-blue/40 via-transparent to-transparent z-10" />
+        {/* Tint & Gradient Overlays for Balanced Brightness & High Text Contrast */}
+        <div className="absolute inset-0 bg-brand-blue/25 mix-blend-multiply z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-blue via-brand-blue/60 to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-blue/40 via-transparent to-brand-blue/20 z-10" />
       </div>
 
       {/* Content Layer */}
@@ -53,7 +54,7 @@ export function Hero() {
           <div className="space-y-6">
             <h1 
               className="font-display text-2xl sm:text-4xl md:text-[3.2rem] text-white leading-[1.1] tracking-tight font-black"
-              style={{ textShadow: '0 4px 20px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 33, 71, 0.4)' }}
+              style={{ textShadow: '0 4px 25px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 33, 71, 0.9)' }}
             >
               <span className="block mb-1">Where Nigerian Students Learn</span>
               <div className="h-[2em] md:h-[1.2em] relative flex justify-center items-center">
