@@ -55,7 +55,7 @@ export function ProductHero() {
           </h1>
 
           {/* Rotating Subtitle */}
-          <div className="relative flex items-center justify-center min-h-[3rem] w-full">
+          <div className="relative flex items-center justify-center min-h-[4rem] sm:min-h-[3rem] w-full max-w-2xl mx-auto">
             <AnimatePresence mode="wait">
               <motion.p
                 key={index}
@@ -63,7 +63,7 @@ export function ProductHero() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -10, opacity: 0 }}
                 transition={{ duration: 0.5, ease: "easeInOut" }}
-                className="text-white/80 text-sm sm:text-base md:text-[1.3rem] font-medium drop-shadow-lg absolute w-full px-4 text-center whitespace-nowrap"
+                className="text-white/80 text-sm sm:text-base md:text-[1.3rem] font-medium drop-shadow-lg absolute inset-x-0 mx-auto w-full px-4 text-center"
               >
                 {PHRASES[index]}
               </motion.p>

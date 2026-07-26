@@ -57,7 +57,7 @@ export function Hero() {
               style={{ textShadow: '0 4px 25px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 33, 71, 0.9)' }}
             >
               <span className="block mb-1">Where Nigerian Students Learn</span>
-              <div className="h-[2em] md:h-[1.2em] relative flex justify-center items-center">
+              <div className="min-h-[3rem] sm:min-h-[2.5rem] md:min-h-[1.5rem] relative flex justify-center items-center">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={ROTATING_PHRASES[index]}
@@ -65,7 +65,7 @@ export function Hero() {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -20, opacity: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="absolute text-secondary-container px-4 md:px-0 text-lg sm:text-3xl md:text-[3.2rem] leading-tight font-black"
+                    className="absolute inset-x-0 mx-auto text-secondary-container px-4 md:px-0 text-lg sm:text-3xl md:text-[3.2rem] leading-tight font-black w-full max-w-4xl text-center"
                     style={{ 
                       textShadow: '0 4px 20px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3)',
                     }}
