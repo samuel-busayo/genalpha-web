@@ -10,6 +10,7 @@ import { Menu, X } from "lucide-react";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Online Class", href: "/online-class" },
   { label: "Products", href: "/products" },
   { label: "Contact", href: "/contact" },
 ];
@@ -58,6 +59,11 @@ export function MarketingNavbar() {
         <Link href="https://schmgtportal.com" target="_blank" rel="noopener noreferrer" className="hidden lg:block">
           <button className="px-5 py-2 bg-secondary-container text-brand-blue font-display text-[11px] font-black rounded-full hover:scale-105 active:scale-95 duration-200 transition-all shadow-sm hover:shadow-md">
             SchMgtPortal
+          </button>
+        </Link>
+        <Link href="/login" className="hidden lg:block">
+          <button className="px-5 py-2 bg-brand-blue text-white font-display text-[11px] font-black rounded-full hover:scale-105 active:scale-95 duration-200 transition-all shadow-sm hover:shadow-md">
+            Sign In
           </button>
         </Link>
         <button
