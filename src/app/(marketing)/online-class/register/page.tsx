@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { User, Users, CheckCircle } from "lucide-react";
+import { convertNgnToUsd, formatDualPrice, formatNgn, formatUsd } from "@/lib/currency";
 import type { Course, SchedulePreference } from "@/types/database";
 
 const STEPS = [
@@ -106,7 +107,9 @@ function RegistrationForm() {
     });
   };
 
-  const selectedCourse = courses.find((c) => c.id === courseSelection.course_id);
+  const selectedCourse = courses.find(
+    (c) => c.id === courseSelection.course_id || c.slug === courseSelection.course_id || (searchParams.get("slug") && c.slug === searchParams.get("slug"))
+  );
 
   const handleSubmit = async () => {
     setLoading(true);
@@ -286,7 +289,9 @@ function RegistrationForm() {
                   <p className="font-semibold text-brand-blue text-sm mb-0.5">{c.name}</p>
                   <p className="text-on-surface-variant text-xs line-clamp-2">{c.short_description}</p>
                   {c.price_per_hour_ngn && (
-                    <p className="text-xs font-bold text-brand-blue mt-2">₦{c.price_per_hour_ngn.toLocaleString()}/hr</p>
+                    <p className="text-xs font-bold text-brand-blue mt-2">
+                      {formatDualPrice(c.price_per_hour_ngn, c.price_per_hour_usd)}
+                    </p>
                   )}
                 </button>
               ))}
@@ -404,6 +409,17 @@ function RegistrationForm() {
               { label: "Level", value: courseSelection.difficulty.charAt(0) + courseSelection.difficulty.slice(1).toLowerCase() },
               { label: "Timezone", value: IANA_TIMEZONES.find(t => t.value === scheduleInfo.timezone)?.label ?? scheduleInfo.timezone },
               { label: "Currency", value: scheduleInfo.preferred_currency === "NGN" ? "₦ Nigerian Naira" : "$ US Dollar" },
+              ...(selectedCourse?.price_per_hour_ngn
+                ? [
+                    {
+                      label: "Estimated tuition",
+                      value:
+                        scheduleInfo.preferred_currency === "USD"
+                          ? `${formatUsd(convertNgnToUsd(selectedCourse.price_per_hour_ngn))}/hr`
+                          : `${formatNgn(selectedCourse.price_per_hour_ngn)}/hr`,
+                    },
+                  ]
+                : []),
               {
                 label: "Schedule preferences",
                 value: scheduleInfo.preferences.map(

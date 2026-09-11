@@ -2,7 +2,8 @@
 // This file provides TypeScript types that match the DB schema in 001_initial_schema.sql
 
 export type UserRole = 'ADMIN' | 'INSTRUCTOR' | 'PARENT' | 'LEARNER' | 'INDIVIDUAL';
-export type CourseStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+export type CourseStatus = 'DRAFT' | 'PUBLISHED' | 'COMING_SOON' | 'ARCHIVED';
+export type PrerequisiteType = 'NONE' | 'RECOMMENDED' | 'REQUIRED';
 export type CourseDifficulty = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
 export type ApplicationStatus =
   | 'SUBMITTED' | 'UNDER_REVIEW' | 'NEEDS_INFORMATION' | 'INSTRUCTOR_MATCHING'
@@ -79,6 +80,14 @@ export interface InstructorProfile {
   updated_at: string;
 }
 
+export interface CourseHour {
+  hour_number: number;
+  title: string;
+  learn: string;
+  do_activity: string;
+  can_now: string;
+}
+
 export interface Course {
   id: string;
   name: string;
@@ -90,6 +99,12 @@ export interface Course {
   target_age_min: number | null;
   target_age_max: number | null;
   status: CourseStatus;
+  prerequisite_type?: PrerequisiteType;
+  prerequisite_text?: string | null;
+  core_areas?: string[];
+  practical_project?: string | null;
+  extend_if?: string | null;
+  syllabus_hours?: CourseHour[];
   thumbnail_url: string | null;
   price_per_hour_ngn: number | null;
   price_per_hour_usd: number | null;
@@ -100,6 +115,9 @@ export interface Course {
   session_duration_hrs: number;
   sort_order: number;
   is_featured: boolean;
+  course_modules?: any[];
+  course_requirements?: any[];
+  course_outcomes?: any[];
   created_at: string;
   updated_at: string;
 }

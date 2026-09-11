@@ -25,7 +25,7 @@ const FAQ_ITEMS = [
     id: "how-many-classes",
     title: "How often are classes held?",
     content:
-      "Classes are typically held twice a week, with each session lasting 1–2 hours depending on the course. You choose your preferred days and time windows during registration.",
+      "Class frequency is flexible to match your needs — from once a week to multiple sessions weekly depending on your schedule and preferred pace. You select your days and time windows during registration.",
   },
   {
     id: "timezone",

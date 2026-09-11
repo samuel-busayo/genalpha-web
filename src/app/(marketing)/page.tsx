@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/marketing/Hero";
+import { OnlineClassAwarenessModal } from "@/components/marketing/OnlineClassAwarenessModal";
 import { MotionSection, MotionDiv, MotionH2, MotionP, MotionPath } from "@/components/marketing/MotionWrapper";
 import { Counter } from "@/components/marketing/Counter";
 
@@ -37,6 +38,7 @@ const itemVariants = {
 export default function HomePage() {
   return (
     <div className="bg-background text-on-background font-body-md overflow-x-hidden">
+      <OnlineClassAwarenessModal />
       <Hero />
 
       {/* Section A: STEM, Robotics & ICT Training */}
