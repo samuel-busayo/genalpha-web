@@ -16,12 +16,20 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             priority
           />
         </Link>
-        <Link
-          href="/"
-          className="text-sm text-on-surface-variant hover:text-brand-blue transition-colors font-medium"
-        >
-          ← Back to site
-        </Link>
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Link
+            href="/online-class"
+            className="text-xs font-bold text-brand-blue bg-secondary-container px-3.5 py-1.5 rounded-full hover:scale-105 active:scale-95 transition-all shadow-xs"
+          >
+            Online Class
+          </Link>
+          <Link
+            href="/"
+            className="text-xs sm:text-sm text-on-surface-variant hover:text-brand-blue transition-colors font-medium"
+          >
+            ← Back to site
+          </Link>
+        </div>
       </header>
 
       {/* Main */}

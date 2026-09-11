@@ -34,8 +34,8 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="w-full max-w-md">
-      <div className="bg-white rounded-2xl shadow-sm border border-outline-variant p-8">
+    <div className="w-full max-w-[460px]">
+      <div className="bg-white rounded-3xl shadow-xl border border-outline-variant p-6 sm:p-9">
         <div className="text-center mb-8">
           <h1 className="font-display font-black text-2xl text-brand-blue">Reset password</h1>
           <p className="text-on-surface-variant text-sm mt-1">
